@@ -1,38 +1,29 @@
 /* Misemphasis docs — same shell as Smell Check / Detangler */
 
+@font-face { font-family: 'Young Serif'; src: url('/fonts/young-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+
+
 :root {
-	--docs-bg: #f6f3ee;
-	--docs-surface: #fffcf7;
-	--docs-ink: #1c1916;
-	--docs-ink-soft: #4a433c;
-	--docs-ink-faint: #7a7168;
-	--docs-rule: #e2d9ce;
-	--docs-accent: #8a3d2a;
-	--docs-accent-strong: #6d2e1f;
+	--docs-stage: #ececea;
+	--docs-stage-ink: #1d1a14;
+	--docs-code: #26221a;
+	--docs-code-ink: #f6f1e4;
+	--docs-bg: #ffffff;
+	--docs-surface: #ffffff;
+	--docs-ink: #1d1a14;
+	--docs-ink-soft: #45403a;
+	--docs-ink-faint: #5a554b;
+	--docs-rule: #dcdad5;
+	--docs-accent: #7a5600;
+	--docs-accent-strong: #1d1a14;
 	--docs-sidebar-w: 15.5rem;
 	--docs-toc-w: 12rem;
-	--docs-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-	--docs-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+	--docs-font: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+	--docs-display: 'Young Serif', 'Iowan Old Style', Georgia, serif;
 	--docs-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 	--docs-radius: 10px;
-}
-
-@font-face {
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 400 700;
-	font-display: swap;
-	src: url('https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2')
-		format('woff2-variations');
-}
-
-@font-face {
-	font-family: 'Newsreader';
-	font-style: normal;
-	font-weight: 400 700;
-	font-display: swap;
-	src: url('https://cdn.jsdelivr.net/fontsource/fonts/newsreader:vf@latest/latin-wght-normal.woff2')
-		format('woff2-variations');
 }
 
 *,
@@ -385,3 +376,31 @@ a:hover {
 		padding: 1.25rem 1rem 2.5rem;
 	}
 }
+
+/* Stage skin: the header carries the site's material. The reading page stays quiet. */
+.docs-top { background: var(--docs-stage); color: var(--docs-stage-ink); border: 0; backdrop-filter: none; min-height: 3.25rem; }
+.docs-brand, .docs-brand span, .docs-top-links a, .docs-top-links a:hover { color: inherit; }
+.docs-brand { font-family: var(--docs-display); font-size: 1.35rem; }
+.docs-brand span { font-weight: 400; }
+.docs-top-links { font-size: 1rem; }
+.docs-top-links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.docs-nav-section h2, .docs-toc h2 { font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
+.docs-nav-section a { font-size: 1rem; }
+.docs-toc, .docs-toc .toc-h3 { font-size: 0.92rem; }
+.docs-article > h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+.docs-article h2 { font-family: var(--docs-display); font-size: 1.75rem; line-height: 1.15; }
+.docs-article h3 { font-family: var(--docs-font); font-size: 1.15rem; }
+.docs-article pre { background: var(--docs-code); color: var(--docs-code-ink); font-size: 0.95rem; }
+.docs-pager .label { font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+:is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.docs-article { overflow-wrap: anywhere; }
+.docs-article table { display: block; overflow-x: auto; overflow-wrap: normal; }
+@media (max-width: 760px) {
+	.docs-top { flex-wrap: wrap; gap: 0.25rem 0.9rem; }
+	.docs-top-links { margin-left: 0; gap: 0.9rem; }
+	.docs-top-links a[href='/docs/install'] { display: none; }
+	.docs-article :not(pre) > code { overflow-wrap: anywhere; }
+	.docs-pager { flex-wrap: wrap; }
+	.docs-article td > code { overflow-wrap: normal; }
+}
+.docs-brand, .docs-article :is(h1, h2) { font-weight: 400; }
