@@ -14,4 +14,4 @@ The skill does not edit the source. Implementing the findings is a later, separa
 
 [Cold-eye](https://coldeye.dev) is the readiness pass. CraftAssay is the broader critique. They can share a finding without being the same job.
 
-Maintained by [Catalyst Forge LLC](https://www.catalystforge.com). MIT licensed. Canonical site [craftassay.dev](https://craftassay.dev). [craftassay.com](https://craftassay.com) is the same site.
+Maintained by [Catalyst Forge LLC](https://catalystforge.com/tools/). MIT licensed. Canonical site [craftassay.dev](https://craftassay.dev). [craftassay.com](https://craftassay.com) is the same site.

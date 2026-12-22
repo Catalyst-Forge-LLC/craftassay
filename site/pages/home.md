@@ -4,17 +4,67 @@ description: "Review how useful, clear, credible, and well-presented a tool, sit
 order: 0
 ---
 
-<section class="stage" data-version="first" aria-label="CraftAssay overview">
+<section class="stage" data-version="first" data-demo="case=bakery" aria-label="CraftAssay overview">
 <div class="copy">
 <h1>Find the improvements that matter. Check the revision.</h1>
 <p class="lede">CraftAssay gives your agent a method for reviewing a tool, site, skill, or portfolio: rank the improvements with evidence, then compare the next version to see what was resolved.</p>
 <a class="cta" href="/docs/install">Install CraftAssay</a>
 <div class="review">
-<div class="versions" role="group" aria-label="Version">
-<button type="button" data-set="first" aria-pressed="true">First review</button>
-<button type="button" data-set="revised" aria-pressed="false">After the revision</button>
+<div class="demo-bar">
+<label class="picker">Review <select data-pick="case"><option value="bakery">A bakery’s website</option><option value="portfolio">A photographer’s portfolio</option><option value="app">A notes app</option></select></label>
+<div class="switch versions" role="group" aria-label="Version">
+<button type="button" data-version-set="first" aria-pressed="true">First review</button>
+<button type="button" data-version-set="revised" aria-pressed="false">Revision</button>
+</div>
 </div>
 <div class="finding" aria-live="polite">
+<div data-show="case=bakery">
+<div data-finding="1">
+<h2>The opening hours disagree</h2>
+<div data-in="first"><p>“Open every day” sits above “Closed Mondays.”</p><p class="open">Open, first priority</p></div>
+<div data-in="revised" hidden><p>Now: “Open Tuesday to Sunday.”</p><p class="resolved">Resolved</p></div>
+</div>
+<div data-finding="2" hidden>
+<h2>The cake order link is broken</h2>
+<div data-in="first"><p>“Order a cake” leads to a page that isn’t there.</p><p class="open">Open, first priority</p></div>
+<div data-in="revised" hidden><p>The link now opens an order form.</p><p class="resolved">Resolved</p></div>
+</div>
+<div data-finding="3" hidden>
+<h2>Prices come last</h2>
+<div data-in="first"><p>A visitor scrolls past six photos before the first price.</p><p class="open">Open, second priority</p></div>
+<div data-in="revised" hidden><p>The photos still come first. Lead with the menu.</p><p class="open">Still open</p></div>
+</div>
+<div data-finding="4" hidden>
+<h2>Are the cakes nut-free?</h2>
+<div data-in="first"><p>The page doesn’t say, and nobody asked the bakery.</p><p class="open">Open, second priority</p></div>
+<div data-in="revised" hidden><p>The page now says “ask us.” List the allergens.</p><p class="open">Still open</p></div>
+</div>
+<p class="note">From an illustrative review of an invented bakery. An assessment, not a certification. The source stays unchanged.</p>
+</div>
+<div data-show="case=portfolio" hidden>
+<div data-finding="1">
+<h2>The pitch contradicts the gallery</h2>
+<div data-in="first"><p>“Weddings only” sits above a page of product shots.</p><p class="open">Open, first priority</p></div>
+<div data-in="revised" hidden><p>Now: “Weddings and small shops.”</p><p class="resolved">Resolved</p></div>
+</div>
+<div data-finding="2" hidden>
+<h2>There is no way to get in touch</h2>
+<div data-in="first"><p>The contact button disappears on a phone.</p><p class="open">Open, first priority</p></div>
+<div data-in="revised" hidden><p>The button now shows at every size.</p><p class="resolved">Resolved</p></div>
+</div>
+<div data-finding="3" hidden>
+<h2>The best picture is ninth</h2>
+<div data-in="first"><p>A visitor sees eight similar portraits first.</p><p class="open">Open, second priority</p></div>
+<div data-in="revised" hidden><p>It moved up to fourth. Open with it.</p><p class="open">Still open</p></div>
+</div>
+<div data-finding="4" hidden>
+<h2>What does a booking cost?</h2>
+<div data-in="first"><p>The page doesn’t say.</p><p class="open">Open, second priority</p></div>
+<div data-in="revised" hidden><p>The page now says “from” with no number. Give a starting price.</p><p class="open">Still open</p></div>
+</div>
+<p class="note">From an illustrative review of an invented portfolio. An assessment, not a certification. The source stays unchanged.</p>
+</div>
+<div data-show="case=app" hidden>
 <div data-finding="1">
 <h2>The privacy claim contradicts automatic sync</h2>
 <div data-in="first"><p>“Nothing leaves your machine. Ever.” sits above “Syncs to every laptop you own.”</p><p class="open">Open, first priority</p></div>
@@ -35,16 +85,17 @@ order: 0
 <div data-in="first"><p>The page doesn’t say, and no running app was inspected.</p><p class="open">Open, second priority</p></div>
 <div data-in="revised" hidden><p>The page now says sync is optional. Confirm it on a first install.</p><p class="open">Still open</p></div>
 </div>
-</div>
 <p class="note">From the sample review of HarborNote, a fictional notes app. An assessment, not a certification. The source stays unchanged.</p>
+</div>
+</div>
 </div>
 </div>
 <div class="dish">
 <img src="/art/dish.webp" alt="" width="672" height="554">
-<button type="button" data-finding="1" aria-pressed="true" aria-label="The privacy claim contradicts automatic sync"><img src="/art/bead.webp" alt="" width="153" height="143"></button>
-<button type="button" data-finding="2" aria-pressed="false" aria-label="The privacy whitepaper is missing"><img src="/art/bead.webp" alt="" width="153" height="143"></button>
-<button type="button" data-finding="3" aria-pressed="false" aria-label="The job arrives after the promise"><img src="/art/bead.webp" alt="" width="153" height="143"></button>
-<button type="button" data-finding="4" aria-pressed="false" aria-label="Can sync stay off after install?"><img src="/art/bead.webp" alt="" width="153" height="143"></button>
+<button type="button" data-finding="1" aria-pressed="true" aria-label="Finding 1"><img src="/art/bead.webp" alt="" width="153" height="143"></button>
+<button type="button" data-finding="2" aria-pressed="false" aria-label="Finding 2"><img src="/art/bead.webp" alt="" width="153" height="143"></button>
+<button type="button" data-finding="3" aria-pressed="false" aria-label="Finding 3"><img src="/art/bead.webp" alt="" width="153" height="143"></button>
+<button type="button" data-finding="4" aria-pressed="false" aria-label="Finding 4"><img src="/art/bead.webp" alt="" width="153" height="143"></button>
 <p><span data-in="first">Four findings. Pick a bead.</span><span data-in="revised" hidden>Two findings remain in the dish.</span></p>
 </div>
 </section>
@@ -92,6 +143,7 @@ Accuracy is freedom from misleading claims in the inspected presentation. It is 
 
 [Smell Check](https://smellcheck.dev) reviews unearned language. [Detangler](https://detangler.dev) reviews what editing tangled.
 
-Built by [Catalyst Forge LLC](https://www.catalystforge.com). MIT. [About](/about)
+Built by [Catalyst Forge LLC](https://catalystforge.com/tools/). MIT. [About](/about)
 
+<script src="/demo.js" defer></script>
 <script src="/dish.js" defer></script>

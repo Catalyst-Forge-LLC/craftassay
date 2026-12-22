@@ -6,9 +6,9 @@ if (stage) {
 	const beads = [...stage.querySelectorAll('.dish button')];
 	for (const button of versions) {
 		button.addEventListener('click', () => {
-			stage.dataset.version = button.dataset.set;
+			stage.dataset.version = button.dataset.versionSet;
 			for (const other of versions) other.setAttribute('aria-pressed', String(other === button));
-			for (const part of stage.querySelectorAll('[data-in]')) part.hidden = part.dataset.in !== button.dataset.set;
+			for (const part of stage.querySelectorAll('[data-in]')) part.hidden = part.dataset.in !== button.dataset.versionSet;
 		});
 	}
 	for (const bead of beads) {
